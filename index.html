@@ -18,7 +18,6 @@
       <a class="brand" href="#" aria-label="NOVA Player home"><span class="brand-mark">N</span><span>NOVA <b>PLAYER</b></span></a>
       <span class="status"><i></i> LOCAL LIBRARY</span>
     </header>
-
     <section class="hero">
       <div class="eyebrow"><span class="spark">✦</span> YOUR PERSONAL MEDIA SPACE</div>
       <h1>Every moment.<br><em>In orbit.</em></h1>
@@ -29,26 +28,28 @@
         <input id="mediaInput" type="file" accept="audio/*,video/*" multiple hidden>
       </div>
     </section>
-
     <section class="player-card" aria-label="Media player">
-      <div class="player-head"><div><div class="section-kicker">NOW PLAYING</div><div class="track-title" id="trackTitle">Nothing playing yet</div><div class="track-meta" id="trackMeta">Choose a file from your device</div></div><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      <div class="player-head">
+        <div><div class="section-kicker">NOW PLAYING</div><div class="track-title" id="trackTitle">Nothing playing yet</div><div class="track-meta" id="trackMeta">Choose a file from your device</div></div>
+        <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
       <div class="media-stage" id="mediaStage">
         <div class="orb"><span>▶</span></div>
         <div class="stage-copy">YOUR NEXT<br><b>FAVORITE</b></div>
-        <video id="video" playsinline controls hidden></video>
-        <audio id="audio"></audio>
+        <video id="video" playsinline preload="metadata" hidden></video>
+        <audio id="audio" preload="metadata"></audio>
       </div>
       <div class="controls">
-        <button class="icon-btn" id="prevBtn" aria-label="Previous">↶</button>
-        <button class="play-btn" id="playBtn" aria-label="Play or pause">▶</button>
-        <button class="icon-btn" id="nextBtn" aria-label="Next">↷</button>
-        <div class="time-row"><span id="currentTime">0:00</span><input id="seek" type="range" min="0" max="1000" value="0"><span id="duration">0:00</span></div>
+        <button class="icon-btn" id="prevBtn" type="button" aria-label="Previous">↶</button>
+        <button class="play-btn" id="playBtn" type="button" aria-label="Play or pause">▶</button>
+        <button class="icon-btn" id="nextBtn" type="button" aria-label="Next">↷</button>
+        <div class="time-row"><span id="currentTime">0:00</span><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek"><span id="duration">0:00</span></div>
+        <label class="volume-control" aria-label="Volume">♪ <input id="volume" type="range" min="0" max="1" step="0.01" value="1"></label>
       </div>
     </section>
-
     <section class="library">
       <div class="library-heading"><div><div class="section-kicker">YOUR COLLECTION</div><h2>Library</h2></div><span class="count" id="count">0 ITEMS</span></div>
-      <div class="tabs"><button class="tab active" data-filter="all">All media</button><button class="tab" data-filter="audio">Music</button><button class="tab" data-filter="video">Videos</button></div>
+      <div class="tabs"><button class="tab active" data-filter="all" type="button">All media</button><button class="tab" data-filter="audio" type="button">Music</button><button class="tab" data-filter="video" type="button">Videos</button></div>
       <div id="emptyState" class="empty"><div class="empty-icon">＋</div><b>Your library is waiting</b><span>Add audio or video files to get started.</span></div>
       <div id="mediaList" class="media-list"></div>
     </section>
