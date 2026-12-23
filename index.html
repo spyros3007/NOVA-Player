@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050508">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>NOVA Player</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="apple-touch-icon" href="icon.svg">
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="NOVA Player home"><span class="brand-mark">N</span><span>NOVA <b>PLAYER</b></span></a>
+      <span class="status"><i></i> LOCAL LIBRARY</span>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow"><span class="spark">✦</span> YOUR PERSONAL MEDIA SPACE</div>
+      <h1>Every moment.<br><em>In orbit.</em></h1>
+      <p class="sub">A private, offline-ready player for your music and videos.</p>
+      <div class="actions">
+        <label class="primary-btn" for="mediaInput">＋ Add media</label>
+        <button class="ghost-btn" id="demoBtn" type="button">Explore player <span>↗</span></button>
+        <input id="mediaInput" type="file" accept="audio/*,video/*" multiple hidden>
+      </div>
+    </section>
+
+    <section class="player-card" aria-label="Media player">
+      <div class="player-head"><div><div class="section-kicker">NOW PLAYING</div><div class="track-title" id="trackTitle">Nothing playing yet</div><div class="track-meta" id="trackMeta">Choose a file from your device</div></div><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      <div class="media-stage" id="mediaStage">
+        <div class="orb"><span>▶</span></div>
+        <div class="stage-copy">YOUR NEXT<br><b>FAVORITE</b></div>
+        <video id="video" playsinline controls hidden></video>
+        <audio id="audio"></audio>
+      </div>
+      <div class="controls">
+        <button class="icon-btn" id="prevBtn" aria-label="Previous">↶</button>
+        <button class="play-btn" id="playBtn" aria-label="Play or pause">▶</button>
+        <button class="icon-btn" id="nextBtn" aria-label="Next">↷</button>
+        <div class="time-row"><span id="currentTime">0:00</span><input id="seek" type="range" min="0" max="1000" value="0"><span id="duration">0:00</span></div>
+      </div>
+    </section>
+
+    <section class="library">
+      <div class="library-heading"><div><div class="section-kicker">YOUR COLLECTION</div><h2>Library</h2></div><span class="count" id="count">0 ITEMS</span></div>
+      <div class="tabs"><button class="tab active" data-filter="all">All media</button><button class="tab" data-filter="audio">Music</button><button class="tab" data-filter="video">Videos</button></div>
+      <div id="emptyState" class="empty"><div class="empty-icon">＋</div><b>Your library is waiting</b><span>Add audio or video files to get started.</span></div>
+      <div id="mediaList" class="media-list"></div>
+    </section>
+    <footer><span>NOVA PLAYER <b>•</b> MADE FOR YOUR ORBIT</span><span>Private by design · Files stay on this device</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
