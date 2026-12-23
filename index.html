@@ -3,58 +3,95 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#050508">
+  <meta name="theme-color" content="#080808">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>NOVA Player</title>
+  <title>NOVA — Your entertainment universe</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="styles.css">
   <link rel="apple-touch-icon" href="icon.svg">
 </head>
 <body>
-  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
-  <main class="app-shell">
-    <header class="topbar">
-      <a class="brand" href="#" aria-label="NOVA Player home"><span class="brand-mark">N</span><span>NOVA <b>PLAYER</b></span></a>
-      <span class="status"><i></i> LOCAL LIBRARY</span>
-    </header>
-    <section class="hero">
-      <div class="eyebrow"><span class="spark">✦</span> YOUR PERSONAL MEDIA SPACE</div>
-      <h1>Every moment.<br><em>In orbit.</em></h1>
-      <p class="sub">A private, offline-ready player for your music and videos.</p>
-      <div class="actions">
-        <label class="primary-btn" for="mediaInput">＋ Add media</label>
-        <button class="ghost-btn" id="demoBtn" type="button">Explore player <span>↗</span></button>
+  <div class="app">
+    <header class="nav">
+      <a class="wordmark" href="#" aria-label="NOVA home">NOVA</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <button class="nav-link active" data-view="home">Home</button>
+        <button class="nav-link" data-view="movies">Movies</button>
+        <button class="nav-link" data-view="series">Series</button>
+        <button class="nav-link" data-view="music">Music</button>
+        <button class="nav-link" data-view="mylist">My List</button>
+      </nav>
+      <div class="nav-actions">
+        <button class="search-button" id="searchBtn" aria-label="Search">⌕</button>
+        <label class="add-button" for="mediaInput">＋ <span>Add media</span></label>
         <input id="mediaInput" type="file" accept="audio/*,video/*" multiple hidden>
+        <div class="avatar">N</div>
       </div>
-    </section>
-    <section class="player-card" aria-label="Media player">
-      <div class="player-head">
-        <div><div class="section-kicker">NOW PLAYING</div><div class="track-title" id="trackTitle">Nothing playing yet</div><div class="track-meta" id="trackMeta">Choose a file from your device</div></div>
-        <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      </div>
-      <div class="media-stage" id="mediaStage">
-        <div class="orb"><span>▶</span></div>
-        <div class="stage-copy">YOUR NEXT<br><b>FAVORITE</b></div>
-        <video id="video" playsinline preload="metadata" hidden></video>
-        <audio id="audio" preload="metadata"></audio>
-      </div>
-      <div class="controls">
-        <button class="icon-btn" id="prevBtn" type="button" aria-label="Previous">↶</button>
-        <button class="play-btn" id="playBtn" type="button" aria-label="Play or pause">▶</button>
-        <button class="icon-btn" id="nextBtn" type="button" aria-label="Next">↷</button>
-        <div class="time-row"><span id="currentTime">0:00</span><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek"><span id="duration">0:00</span></div>
-        <label class="volume-control" aria-label="Volume">♪ <input id="volume" type="range" min="0" max="1" step="0.01" value="1"></label>
-      </div>
-    </section>
-    <section class="library">
-      <div class="library-heading"><div><div class="section-kicker">YOUR COLLECTION</div><h2>Library</h2></div><span class="count" id="count">0 ITEMS</span></div>
-      <div class="tabs"><button class="tab active" data-filter="all" type="button">All media</button><button class="tab" data-filter="audio" type="button">Music</button><button class="tab" data-filter="video" type="button">Videos</button></div>
-      <div id="emptyState" class="empty"><div class="empty-icon">＋</div><b>Your library is waiting</b><span>Add audio or video files to get started.</span></div>
-      <div id="mediaList" class="media-list"></div>
-    </section>
-    <footer><span>NOVA PLAYER <b>•</b> MADE FOR YOUR ORBIT</span><span>Private by design · Files stay on this device</span></footer>
-  </main>
+    </header>
+
+    <main>
+      <section class="hero" id="hero">
+        <div class="hero-backdrop" id="heroBackdrop"></div>
+        <div class="hero-shade"></div>
+        <div class="hero-content">
+          <div class="hero-kicker"><span class="nova-mark">N</span> NOVA ORIGINALS · YOUR LIBRARY</div>
+          <div class="hero-title" id="heroTitle">Your next<br>great watch.</div>
+          <p class="hero-description" id="heroDescription">Your movies, series and music — all in one place.</p>
+          <div class="hero-buttons">
+            <button class="button button-play" id="heroPlay">▶ <span>Play</span></button>
+            <button class="button button-info" id="heroInfo">ⓘ <span>More info</span></button>
+          </div>
+        </div>
+        <div class="hero-bottom-fade"></div>
+      </section>
+
+      <section class="content" id="content">
+        <section class="shelf" id="continueShelf">
+          <div class="shelf-heading"><h2>Continue Watching</h2><span class="shelf-note">PICK UP WHERE YOU LEFT OFF</span></div>
+          <div class="card-row" id="continueRow"></div>
+        </section>
+        <section class="shelf">
+          <div class="shelf-heading"><h2>Movies &amp; Videos</h2><span class="shelf-note">YOUR COLLECTION</span></div>
+          <div class="card-row" id="videoRow"></div>
+        </section>
+        <section class="shelf">
+          <div class="shelf-heading"><h2>Music</h2><span class="shelf-note">LISTEN AGAIN</span></div>
+          <div class="card-row music-row" id="musicRow"></div>
+        </section>
+        <section class="shelf" id="myListShelf">
+          <div class="shelf-heading"><h2>My List</h2><span class="shelf-note">SAVED FOR LATER</span></div>
+          <div class="card-row" id="myListRow"></div>
+        </section>
+        <div class="empty-library" id="emptyLibrary">
+          <div class="empty-symbol">N</div>
+          <h2>Your universe is waiting.</h2>
+          <p>Add your own movies, episodes and music to build your library.</p>
+          <label class="button button-play" for="mediaInput">＋ Add your media</label>
+        </div>
+      </section>
+    </main>
+    <footer><span class="footer-brand">NOVA</span><span>Your personal entertainment universe.</span><span>Private · Local files</span></footer>
+  </div>
+
+  <div class="player-overlay" id="playerOverlay" aria-hidden="true">
+    <div class="player-top"><button class="close-player" id="closePlayer" aria-label="Close">✕</button><div class="player-now"><span>NOW PLAYING</span><b id="playerTitle"></b></div></div>
+    <div class="player-media" id="playerMedia">
+      <video id="video" playsinline preload="metadata"></video>
+      <audio id="audio" preload="metadata"></audio>
+      <div class="audio-art" id="audioArt"><div class="audio-disc">N</div><span>NOW PLAYING</span><b id="audioTitle"></b></div>
+      <button class="center-play" id="centerPlay" aria-label="Play or pause">Ⅱ</button>
+    </div>
+    <div class="player-controls">
+      <div class="player-progress"><span id="currentTime">0:00</span><input id="seek" type="range" min="0" max="1000" value="0"><span id="duration">0:00</span></div>
+      <div class="player-bottom"><div class="player-track"><b id="controlTitle"></b><span>LOCAL FILE</span></div><div class="player-buttons"><button id="backBtn" aria-label="Back 10 seconds">↶ 10</button><button id="playPause" aria-label="Play or pause">Ⅱ</button><button id="forwardBtn" aria-label="Forward 10 seconds">10 ↷</button><label class="volume">♪ <input id="volume" type="range" min="0" max="1" step=".01" value="1"></label><button id="fullScreen" aria-label="Fullscreen">⛶</button></div></div>
+    </div>
+  </div>
+
+  <div class="search-overlay" id="searchOverlay" aria-hidden="true">
+    <div class="search-panel"><button id="closeSearch" aria-label="Close">✕</button><input id="searchInput" type="search" placeholder="Search your library…"></div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
   <script src="app.js"></script>
 </body>
 </html>
